@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananya Mehndi Artist | Professional Mehndi Services</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #800020;
+            --primary-dark: #58181f;
+            --secondary: #d4af37;
+            --accent: #25d366;
+            --bg-light: #fffaf5;
+            --text-main: #3d0c11;
+            --text-muted: #6b4c4f;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(88, 24, 31, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--primary-dark);
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--white);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(88, 24, 31, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-btn {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #fffaf5 0%, #fceee9 100%);
+            min-height: 85vh;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            color: var(--secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 520px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 14px 32px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 6px 20px rgba(128, 0, 32, 0.25);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(128, 0, 32, 0.35);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 30px 0 30px 0;
+            border: 4px solid var(--primary-dark);
+            box-shadow: 0 20px 40px rgba(88, 24, 31, 0.18);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 90px 8%;
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .services-intro {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 50px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 1px solid #f2e1df;
+            text-align: left;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .card-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .card .card-btn {
+            display: inline-block;
+            text-align: center;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .card .card-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Gallery Preview Section */
+        .gallery {
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            background-color: var(--white);
+            height: 320px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .view-more-container {
+            margin-top: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--bg-light);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .social-btn.youtube:hover {
+            background-color: #FF0000;
+            color: #ffffff;
+        }
+
+        .social-btn.instagram:hover {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #ffffff;
+        }
+
+        .social-icon {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 5%;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 5%;
+            }
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+            .cta-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="home.html" class="logo">✨ Ananya Mehndi</a>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="#services">Services</a>
+            <a href="photo.html">Gallery</a>
+            <a href="booking.html" class="nav-btn">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-tagline">Exquisite Bridal & Party Mehndi</span>
+            <h1>Artistry That Adorns Your Special Moments</h1>
+            <p>Welcome to Ananya Mehndi Artist. Mehndi designs crafted with passion, precision, and perfection. Let your hands tell a beautiful story on your special day.</p>
+            <div class="cta-group">
+                <a href="booking.html" class="btn-primary">Book Appointment</a>
+                <a href="https://wa.me/919910795119" target="_blank" class="btn-whatsapp">WhatsApp Us</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="mehndi rupam backside.jpeg" alt="Beautiful Mehndi Design">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Specialities</h2>
+        <p class="services-intro">We offer bespoke Mehndi artwork tailored to every celebration. Choose from our curated categories below.</p>
+        
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <h3>Bridal Mehndi</h3>
+                    <p>Exquisite and premium designs featuring intricate Rajwadi patterns, traditional motifs, and customized portrait artwork.</p>
+                </div>
+                <div>
+                    <div class="card-price">Starting from ₹3,500</div>
+                    <a href="booking.html?service=bridal" class="card-btn">Book Bridal Package</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3>Arabic & Indo-Arabic</h3>
+                    <p>Modern designs featuring bold outlines, delicate shading, and contemporary flow patterns made for quick application.</p>
+                </div>
+                <div>
+                    <div class="card-price">Starting from ₹1,200</div>
+                    <a href="booking.html?service=arabic" class="card-btn">Book Arabic Service</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <h3>Festival & Guest Mehndi</h3>
+                    <p>Elegant and stunning patterns perfect for Karwa Chauth, Teej, Eid, or family guests celebrating with you.</p>
+                </div>
+                <div>
+                    <div class="card-price">Starting from ₹500 / hand</div>
+                    <a href="booking.html?service=festival" class="card-btn">Book Guest Booking</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <h2 class="section-title">Our Work (Gallery)</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="rupam front.jpeg" alt="Mehndi Design 1"></div>
+            <div class="gallery-item"><img src="leg b.jpeg" alt="Mehndi Design 2"></div>
+            <div class="gallery-item"><img src="ruby.jpeg" alt="Mehndi Design 3"></div>
+            <div class="gallery-item"><img src="saroj building.jpeg" alt="Mehndi Design 4"></div>
+        </div>
+        <div class="view-more-container">
+            <a href="photo.html" class="btn-primary">View Full Gallery Page →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ananya Mehndi Artist. All Rights Reserved.</p>
+        <p>Beautifully Adorning Your Hands ✨</p>
+        <div class="social-links">
+            <a href="https://www.youtube.com/channel/UCqwqpdQgnuQPhIWyxBN8BiA" target="_blank" rel="noopener noreferrer" class="social-btn youtube">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span>Watch on YouTube</span>
+            </a>
+
+            <!-- Instagram Logo with YouTube Link -->
+            <a href="https://www.youtube.com/channel/UCqwqpdQgnuQPhIWyxBN8BiA" target="_blank" rel="noopener noreferrer" class="social-btn instagram">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+                <span>Follow on Instagram</span>
+            </a>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Ananya Mehndi Artist</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #800020;
+            --primary-dark: #58181f;
+            --secondary: #d4af37;
+            --bg-light: #fffaf5;
+            --text-main: #3d0c11;
+            --text-muted: #6b4c4f;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(88, 24, 31, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            padding-bottom: 50px;
+        }
+
+        header {
+            background-color: var(--white);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(88, 24, 31, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin-left: 20px;
+        }
+
+        .gallery-container {
+            padding: 50px 8%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 36px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(88, 24, 31, 0.15);
+        }
+
+        .img-box {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-card:hover .img-box img {
+            transform: scale(1.08);
+        }
+
+        .overlay-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(128, 0, 32, 0.85);
+            color: var(--white);
+            padding: 4px 12px;
+            font-size: 11px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-details {
+            padding: 15px;
+        }
+
+        .card-details h3 {
+            font-size: 18px;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .card-details .price {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .click-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* --- MAXIMIZE MODAL LIGHTBOX STYLES --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            animation: popIn 0.3s ease;
+            text-align: center;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--white);
+            background: rgba(0,0,0,0.5);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .modal-img-container {
+            width: 100%;
+            max-height: 400px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .modal-img-container img {
+            width: 100%;
+            height: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        .modal-info {
+            padding: 20px;
+            background-color: var(--white);
+        }
+
+        .modal-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .modal-info .modal-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .book-now-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .book-now-btn:hover {
+            background-color: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="home.html" class="logo">✨ Ananya Mehndi</a>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="photo.html" style="color: var(--secondary);">Gallery</a>
+            <a href="booking.html">Book Now</a>
+        </nav>
+    </header>
+
+    <div class="gallery-container">
+        <h1 class="section-title">Mehndi Gallery</h1>
+        <p style="color: var(--text-muted);">Click on any image to maximize and view details & pricing</p>
+
+        <div class="gallery-grid">
+            <!-- Gallery Item 1 -->
+            <div class="gallery-card" onclick="openModal('rupam front.jpeg', 'Royal Bridal Front Hand', '₹3,500 onwards')">
+                <div class="img-box">
+                    <span class="overlay-badge">Bridal</span>
+                    <img src="rupam front.jpeg" alt="Bridal Design">
+                </div>
+                <div class="card-details">
+                    <h3>Royal Bridal Front Hand</h3>
+                    <div class="price">₹3,500 onwards</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 2 -->
+            <div class="gallery-card" onclick="openModal('leg b.jpeg', 'Bridal Leg Mehndi Pattern', '₹500')">
+                <div class="img-box">
+                    <span class="overlay-badge">Feet</span>
+                    <img src="leg b.jpeg" alt="Leg Design">
+                </div>
+                <div class="card-details">
+                    <h3>Bridal Leg Pattern</h3>
+                    <div class="price">₹500</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 3 -->
+            <div class="gallery-card" onclick="openModal('ruby.jpeg', 'Indo-Arabic Special Pattern', '₹1,000')">
+                <div class="img-box">
+                    <span class="overlay-badge">Arabic</span>
+                    <img src="ruby.jpeg" alt="Arabic Design">
+                </div>
+                <div class="card-details">
+                    <h3>Indo-Arabic Special</h3>
+                    <div class="price">₹1,000</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 4 -->
+            <div class="gallery-card" onclick="openModal('saroj building.jpeg', 'Traditional Festive Mehndi', '₹700 / hand')">
+                <div class="img-box">
+                    <span class="overlay-badge">Festival</span>
+                    <img src="saroj building.jpeg" alt="Festival Design">
+                </div>
+                <div class="card-details">
+                    <h3>Traditional Festive Design</h3>
+                    <div class="price">₹700 / hand</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 5 -->
+            <div class="gallery-card" onclick="openModal('mehndi rupam backside.jpeg', 'Full Back Hand Design', '₹1,800')">
+                <div class="img-box">
+                    <span class="overlay-badge">Back Hand</span>
+                    <img src="mehndi rupam backside.jpeg" alt="Back Hand Design">
+                </div>
+                <div class="card-details">
+                    <h3>Full Back Hand Design</h3>
+                    <div class="price">₹1,800</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 6 -->
+            <div class="gallery-card" onclick="openModal('lotus.jpeg', 'Lotus Motif Charm Design', '₹600')">
+                <div class="img-box">
+                    <span class="overlay-badge">Motif</span>
+                    <img src="lotus.jpeg" alt="Lotus Design">
+                </div>
+                <div class="card-details">
+                    <h3>Lotus Motif Charm</h3>
+                    <div class="price">₹600</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 7 -->
+            <div class="gallery-card" onclick="openModal('buaaaa.jpeg', 'Elegant Party Wear Mehndi', '₹700')">
+                <div class="img-box">
+                    <span class="overlay-badge">Party</span>
+                    <img src="buaaaa.jpeg" alt="Party Design">
+                </div>
+                <div class="card-details">
+                    <h3>Elegant Party Wear</h3>
+                    <div class="price">₹700</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 8 -->
+            <div class="gallery-card" onclick="openModal('saroj .jpeg', 'Karwa Chauth Special Design', '₹2,100')">
+                <div class="img-box">
+                    <span class="overlay-badge">Festival</span>
+                    <img src="saroj .jpeg" alt="Karwa Chauth Special">
+                </div>
+                <div class="card-details">
+                    <h3>Karwa Chauth Special</h3>
+                    <div class="price">₹2,100</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 9 (New Image: mommyy.jpeg) -->
+            <div class="gallery-card" onclick="openModal('mommyy.jpeg', 'Traditional Both Hands Bridal Pattern', '₹1,500')">
+                <div class="img-box">
+                    <span class="overlay-badge">Both Hands</span>
+                    <img src="mommyy.jpeg" alt="Traditional Both Hands Design">
+                </div>
+                <div class="card-details">
+                    <h3>Traditional Both Hands Design</h3>
+                    <div class="price">₹1,500</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 10 (New Image: ruchi.jpeg) -->
+            <div class="gallery-card" onclick="openModal('ruchi.jpeg', 'Floral Lotus Back Hand Pattern', '₹450')">
+                <div class="img-box">
+                    <span class="overlay-badge">Back Hand</span>
+                    <img src="ruchi.jpeg" alt="Floral Lotus Back Hand Design">
+                </div>
+                <div class="card-details">
+                    <h3>Floral Lotus Back Hand</h3>
+                    <div class="price">₹450</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+            <!-- Gallery Item 11 (New Image: ruby front.jpeg) -->
+            <div class="gallery-card" onclick="openModal('ruby front.jpeg', 'Intricate Both Palms Heavy Pattern', '₹1,300')">
+                <div class="img-box">
+                    <span class="overlay-badge">Both Palms</span>
+                    <img src="ruby front.jpeg" alt="Intricate Both Palms Design">
+                </div>
+                <div class="card-details">
+                    <h3>Intricate Both Palms Pattern</h3>
+                    <div class="price">₹1,300</div>
+                    <div class="click-hint">🔍 Click to Maximize</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Maximized Modal View -->
+    <div id="imageModal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModalDirect()">&times;</span>
+            <div class="modal-img-container">
+                <img id="modalImg" src="" alt="Mehndi Design">
+            </div>
+            <div class="modal-info">
+                <h3 id="modalTitle">Mehndi Type</h3>
+                <div id="modalPrice" class="modal-price">₹0</div>
+                <a href="booking.html" class="book-now-btn">Book This Design</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(imageSrc, typeName, priceText) {
+            document.getElementById('modalImg').src = imageSrc;
+            document.getElementById('modalTitle').innerText = typeName;
+            document.getElementById('modalPrice').innerText = priceText;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModalDirect() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        function closeModal(event) {
+            if (event.target.id === 'imageModal') {
+                document.getElementById('imageModal').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
